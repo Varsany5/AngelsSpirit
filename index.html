@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant+SC:wght@300;400;500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { margin: 0; padding: 0; }
 
   :root {
     --gold:      #C9A84C;
@@ -28,15 +29,15 @@
   nav {
     position: fixed;
     top: 0; left: 0; right: 0;
-    z-index: 1000;
+    z-index: 9999;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0.9rem 3rem;
     background: #F8F4ED;
-    border-bottom: 1px solid rgba(201,168,76,0.25);
-    transition: box-shadow var(--trans);
-    height: 72px;
+    border-bottom: 2px solid #C9A84C;
+    min-height: 64px;
+    height: auto;
   }
   nav.scrolled { box-shadow: 0 4px 32px rgba(201,168,76,0.12); }
   .nav-logo { flex-shrink: 0; }
@@ -48,20 +49,16 @@
     margin: 0;
     padding: 0;
   }
-  .nav-links a {
+  .nav-links a, nav .nav-links li a, nav ul li a {
     font-family: 'Jost', sans-serif;
-    font-weight: 600;
+    font-weight: 700;
     font-size: 0.75rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: #000000 !important;
     text-decoration: none;
     position: relative;
-    transition: color var(--trans);
     white-space: nowrap;
-  }
-  nav .nav-links li a {
-    color: #000000 !important;
   }
   .nav-links a::after {
     content: '';
@@ -145,7 +142,7 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 9rem 2rem 5rem;
+    padding: 10rem 2rem 5rem;
     background: linear-gradient(160deg, #fff 0%, var(--cream) 45%, var(--gold-pale) 100%);
     position: relative;
     overflow: hidden;
@@ -556,9 +553,12 @@
 
   /* ===== RESPONSIVE ===== */
   @media (max-width: 880px) {
-    nav { padding: 0.9rem 1.5rem; }
-    .nav-links, .nav-cta { display: none !important; }
-    .hamburger { display: flex; }
+    nav { padding: 0.7rem 1.2rem; }
+    .nav-logo img { height: 40px; }
+    .nav-links { display: flex; gap: 0.8rem; }
+    .nav-links a, nav .nav-links li a { font-size: 0.62rem; letter-spacing: 0.08em; color: #000000 !important; font-weight: 700; }
+    .nav-cta { display: none; }
+    .hamburger { display: none; }
     .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
     .about-visual { height: 300px; }
     .services-grid { grid-template-columns: 1fr 1fr; }
@@ -566,6 +566,10 @@
     .ppanel { padding: 1.5rem 1.5rem 2.5rem; }
   }
   @media (max-width: 580px) {
+    nav { padding: 0.8rem 0.8rem; height: auto; min-height: 60px; flex-wrap: wrap; gap: 0.3rem; }
+    .nav-logo img { height: 36px; }
+    .nav-links { gap: 0.5rem; flex-wrap: wrap; justify-content: center; width: 100%; order: 2; padding-bottom: 0.4rem; }
+    .nav-links a, nav .nav-links li a { font-size: 0.58rem; color: #000000 !important; font-weight: 700; }
     .section { padding: 5rem 1.2rem; }
     .services-grid { grid-template-columns: 1fr; }
     .hero-title { font-size: 2.3rem; }
